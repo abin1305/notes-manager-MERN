@@ -20,7 +20,7 @@ const Login = ({ onSwitchToRegister }) => {
       console.log("🔐 Attempting login with:", email);
       const response = await authAPI.login(email, password);
       console.log("✅ Login successful, response:", response.data);
-      
+
       login(response.data.user, response.data.token);
       console.log("✅ Token stored in localStorage and context");
       // Dashboard will be shown after login

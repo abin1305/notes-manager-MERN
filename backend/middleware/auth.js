@@ -1,5 +1,3 @@
-// middleware/auth.js
-
 const jwt = require("jsonwebtoken");
 
 module.exports = (req, res, next) => {
@@ -8,12 +6,14 @@ module.exports = (req, res, next) => {
   if (!authHeader) {
     return res.status(401).json({
       message: "Access Denied - No token provided",
+
     });
   }
 
-  // Extract token from "Bearer <token>" format
-  const token = authHeader.startsWith("Bearer ") 
-    ? authHeader.slice(7) 
+  const token = authHeader.startsWith("Bearer ")
+
+    ? authHeader.slice(7)
+
     : authHeader;
 
   try {

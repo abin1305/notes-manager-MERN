@@ -11,14 +11,14 @@ export const AuthProvider = ({ children }) => {
     // Load token and user from localStorage on mount
     const savedToken = localStorage.getItem('token');
     const savedUser = localStorage.getItem('user');
-    
+
     if (savedToken) {
       setToken(savedToken);
       if (savedUser) {
         setUser(JSON.parse(savedUser));
       }
     }
-    
+
     setLoading(false);
   }, []);
 

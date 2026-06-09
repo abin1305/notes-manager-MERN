@@ -1,5 +1,3 @@
-// routes/noteRoutes.js
-
 const express = require("express");
 const auth = require("../middleware/auth");
 
@@ -11,7 +9,7 @@ router.post("/", auth, async (req, res) => {
   try {
     console.log("📝 Creating note...");
     console.log("   User:", req.user);
-    
+
     const { title, description } = req.body;
 
     if (!title) {
@@ -26,7 +24,7 @@ router.post("/", auth, async (req, res) => {
     const note = new Note({
       title,
       description,
-      userId: req.user.id, // req.user is populated by the auth middleware
+      userId: req.user.id,
     });
 
     const savedNote = await note.save();

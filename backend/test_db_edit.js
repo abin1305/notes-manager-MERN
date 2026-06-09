@@ -1,4 +1,3 @@
-// backend/test_db_edit.js
 require('dotenv').config();
 const mongoose = require('mongoose');
 const User = require('./models/user');

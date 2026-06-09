@@ -48,15 +48,15 @@ export const authAPI = {
     api.post('/auth/login', { email, password }),
 };
 
-// Notes APIs
-export const notesAPI = {
-  getAll: () => api.get('/notes'),
+// Tasks APIs
+export const tasksAPI = {
+  getAll: (params) => api.get('/tasks', { params }),
   create: (title, description) =>
-    api.post('/notes', { title, description }),
+    api.post('/tasks', { title, description }),
   update: (id, data) =>
-    api.put(`/notes/${id}`, data),
+    api.put(`/tasks/${id}`, data),
   delete: (id) =>
-    api.delete(`/notes/${id}`),
+    api.delete(`/tasks/${id}`),
 };
 
 export default api;

@@ -13,7 +13,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/auth", require("./routes/authroutes"));
-app.use("/api/notes", require("./routes/noteroutes"));
+app.use("/api/tasks", require("./routes/taskroutes"));
 
 app.listen(5000, () => {
   console.log("Server Running on Port 5000");

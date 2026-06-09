@@ -1,17 +1,21 @@
 const mongoose = require("mongoose");
 
-const noteSchema = new mongoose.Schema(
+const taskSchema = new mongoose.Schema(
   {
     title: {
       type: String,
       required: true,
     },
-
     description: {
       type: String,
       required: false,
     },
-
+    status: {
+      type: String,
+      enum: ["pending", "completed"],
+      default: "pending",
+      required: true,
+    },
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
@@ -23,4 +27,4 @@ const noteSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("Note", noteSchema);
+module.exports = mongoose.model("Task", taskSchema);
